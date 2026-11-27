@@ -1,105 +1,82 @@
-# SolarEnergy CRM - Simulador Fotovoltaico
+# SolarEnergy CRM · Simulador fotovoltaico
 
-Este proyecto es una solución integral diseñada para empresas instaladoras de energía solar, desarrollada como **Proyecto de Fin de Grado (TFG)**. La herramienta permite digitalizar el ciclo de venta, gestionando clientes y generando presupuestos técnicos y económicos de forma automatizada y profesional.
+CRM para empresas instaladoras de energía solar, desarrollado como **Proyecto de Fin de Grado** del ciclo de **Desarrollo de Aplicaciones Multiplataforma (DAM)**.
 
-La aplicación se encuentra completamente desplegada y operativa en entorno de producción.
+Permite digitalizar el proceso de venta: gestionar clientes y generar presupuestos técnicos y económicos de instalaciones fotovoltaicas de forma automática.
 
-## Funcionalidades Principales
+## Funcionalidades
 
-* **Autenticación Segura:** Sistema de acceso para comerciales con protección de credenciales mediante hashing criptográfico (`bcrypt`).
-* **Gestión de Cartera (CRM):** Registro completo de clientes potenciales, incluyendo datos de contacto, DNI/CIF y direcciones de obra.
-* **Simulador Solar Inteligente:** Motor de cálculo técnico-económico que estima:
-    * Potencia fotovoltaica necesaria (kWp).
-    * Inversión total estimada del proyecto.
-    * Ahorro energético y económico anual.
-    * Periodo de retorno de la inversión (Amortización).
-* **Historial de Ofertas:** Persistencia y trazabilidad de todos los presupuestos generados y vinculados a cada cliente de forma relacional.
-* **Editor de Presupuestos:** Interfaz interactiva que permite ajustar valores y recalcular el estudio en tiempo real.
+- **Acceso seguro** para comerciales, con contraseñas cifradas mediante `bcrypt`.
+- **Gestión de clientes (CRM):** datos de contacto, DNI/CIF y dirección de la obra.
+- **Simulador fotovoltaico:** a partir del consumo anual y el precio de la energía calcula:
+  - Potencia necesaria (kWp).
+  - Inversión estimada.
+  - Ahorro anual.
+  - Periodo de amortización.
+- **Historial de presupuestos** vinculado a cada cliente.
+- **Editor de presupuestos** que recalcula el estudio en tiempo real.
 
-## Stack Tecnológico e Infraestructura
+## Tecnologías
 
-* **Backend:** [FastAPI](https://fastapi.tiangolo.com/) (Python 3.9+) - Desplegado en **DigitalOcean App Platform**.
-* **Frontend:** HTML5, CSS3 ([Bootstrap 5](https://getbootstrap.com/)), JavaScript Moderno (Async/Await & Fetch API).
-* **Base de Datos:** [MySQL](https://www.mysql.com/) en entorno *Cloud* gestionado (**DigitalOcean Managed Databases**) a través de SQLAlchemy ORM.
-* **Seguridad:** Cifrado de conexiones en tránsito mediante **SSL/TLS** y hashing de contraseñas con Bcrypt.
+| Parte | Tecnología |
+| --- | --- |
+| Backend | Python 3.9+ · [FastAPI](https://fastapi.tiangolo.com/) |
+| Base de datos | MySQL · SQLAlchemy (ORM) |
+| Frontend | HTML5 · CSS3 · [Bootstrap 5](https://getbootstrap.com/) · JavaScript (Fetch API, async/await) |
+| Seguridad | Hashing de contraseñas con bcrypt · conexiones cifradas SSL/TLS |
+| Despliegue | DigitalOcean App Platform y Managed Databases |
 
-## Instalación y Uso en Local
+## Estructura del proyecto
 
-Si deseas replicar o ejecutar el proyecto de manera local para desarrollo:
+| Archivo | Descripción |
+| --- | --- |
+| `main.py` | Punto de entrada de la aplicación y rutas de la API REST |
+| `models.py` | Modelos de las tablas de la base de datos |
+| `schemas.py` | Validación de datos de la API (Pydantic) |
+| `logic.py` | Motor de cálculo de la simulación solar |
+| `database.py` | Configuración de la conexión con SQLAlchemy |
+| `static/index.html` | Interfaz de usuario y lógica del frontend |
 
-1. **Clonar el repositorio:**
+## Ejecutar en local
+
+1. Clonar el repositorio:
+
    ```bash
-   git clone [https://github.com/Alejandro-Robles1993/TFG-Simulador-Solar-Alejandro_Robles.git](https://github.com/Alejandro-Robles1993/TFG-Simulador-Solar-Alejandro_Robles.git)
-   cd nombre-del-repo
-   2.  **Preparar el entorno virtual:**
+   git clone https://github.com/Alejandro-Robles1993/TFG-Simulador-Solar-Alejandro_Robles.git
+   cd TFG-Simulador-Solar-Alejandro_Robles
+   ```
 
-    ```bash
+2. Crear y activar un entorno virtual:
 
-    python -m venv venv
+   ```bash
+   python -m venv venv
+   # Windows
+   .\venv\Scripts\activate
+   # Linux / macOS
+   source venv/bin/activate
+   ```
 
-    # En Windows:
+3. Instalar las dependencias:
 
-    .\venv\Scripts\activate
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-    # En Linux/Mac:
+4. Configurar la conexión a una base de datos MySQL en `database.py`.
 
-    source venv/bin/activate
+5. Arrancar el servidor:
 
-    ```
+   ```bash
+   uvicorn main:app --reload
+   ```
 
+6. Abrir `http://127.0.0.1:8000` en el navegador. La documentación interactiva de la API está en `http://127.0.0.1:8000/docs`.
 
+## Autor
 
-3.  **Instalar dependencias:**
+**Alejandro Robles Moya** · Técnico Superior en Desarrollo de Aplicaciones Multiplataforma
 
-    ```bash
+- Portfolio: https://alejandro-robles.onrender.com
+- LinkedIn: https://www.linkedin.com/in/alejandro-robles-moya-19b987384/
 
-    pip install fastapi uvicorn sqlalchemy bcrypt pymysql cryptography
-
-    ```
-
-
-
-4.  **Lanzar el servidor API:**
-
-    ```bash
-
-    uvicorn main:app --reload
-
-    ```
-
-
-
-5.  **Acceder a la aplicación:**
-
-    Abre tu navegador web e introduce la dirección local: https://tfg-simulador-solar-4hiul.ondigitalocean.app/
-    Para testear de forma aislada los endpoints, puedes acceder a la documentación interactiva en https://tfg-simulador-solar-4hiul.ondigitalocean.app/docs
-
-    Usuario para las pruebas:
-    empleado@hotmail.com
-    1234
-
-## Estructura del Proyecto
-
-
-
-* `main.py`: Punto de entrada de la aplicación y definición de rutas REST.
-
-* `models.py`: Estructura de las tablas de la base de datos.
-
-* `schemas.py`: Modelos de validación de datos para la API.
-
-* `logic.py`: Motor de cálculo de la simulación solar.
-
-* `database.py`: Configuración de la conexión SQLAlchemy.
-
-* `index.html`: Interfaz de usuario y lógica del frontend.
-
-
-
----
-
-**Desarrollado por:** Alejandro Argimiro Robles Moya
-
-**Tutor:** Damian Sulea  
-
-**Grado:** Desarrollo de Aplicaciones Multiplataforma (DAM)
+Tutor del proyecto: Damian Sulea
